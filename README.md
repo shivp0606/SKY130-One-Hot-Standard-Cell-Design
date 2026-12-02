@@ -248,7 +248,7 @@ ABC = 100
 
 ## 7. Exhaustive Functional Verification
 
-A separate Spectre vector-file testbench was created to verify the One-Hot Gate's functionality.
+A Spectre vector-file test bench was adapted from a reference template and configured to exhaustively verify all eight input combinations of the One-Hot Gate against the expected truth table.
 
 The testbench applies all eight possible input combinations and compares the simulated output against the expected One-Hot truth table.
 

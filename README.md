@@ -103,13 +103,9 @@ The layout was designed to satisfy the physical requirements of the SKY130 9-tra
 
 The cell boundary area was calculated as:
 
-\[
-A = W \times H
-\]
+**Area = Width × Height**
 
-\[
-A = 8.74 \times 4.14 = 36.1836\ \mu m^2
-\]
+**Area = 8.74 µm × 4.14 µm = 36.1836 µm²**
 
 ### Abstract View
 
@@ -165,11 +161,11 @@ A total of **18 input-transition cases** were evaluated to characterize the One-
 
 Propagation delay was measured using the 50% supply-voltage crossing points of the relevant input and output waveforms.
 
+
 At a supply voltage of 1.8 V, the 50% threshold is:
 
-\[
-V_{50\%} = 0.9\text{ V}
-\]
+**V(50%) = VDD / 2 = 1.8 V / 2 = 0.9 V**
+
 
 ### Propagation Delay Results
 
@@ -225,11 +221,11 @@ Static power was characterized by holding the circuit inputs at constant logic l
 
 All eight input combinations were evaluated.
 
+
 The static power was calculated using:
 
-\[
-P_{\text{static}} = V_{DD} \times I_{\text{leakage}}
-\]
+**P(static) = VDD × I(leakage)**
+
 
 ### Static Power Results
 

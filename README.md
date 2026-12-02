@@ -1,26 +1,25 @@
 
-# SKY130 CMOS Standard-Cell Design: One-Hot Gate
+# SKY130 One-Hot Standard-Cell Design & Physical Verification
 
-**Technology:** SkyWater 130nm (SKY130)  
-**Tools:** Cadence Virtuoso | Spectre | Quantus | Pegasus  
-**Focus:** Transistor-Level CMOS Design, Standard-Cell Layout, Physical Verification, Parasitic Extraction, and Post-Layout Characterization
+**Technology:** SKY130 130 nm CMOS  
+**Tools:** Cadence Virtuoso | Spectre | Pegasus | Quantus | ADE Explorer  
+**Focus:** Custom CMOS Standard-Cell Design, Physical Verification, Parasitic Extraction, and Post-Layout PPA Characterization
 
 ## Project Overview
 
-This project presents the transistor-level design, physical implementation, and post-layout characterization of a 3-input CMOS One-Hot Gate using the SKY130 process.
+This project presents the transistor-level design, physical layout, verification, and post-layout characterization of a 3-input One-Hot CMOS logic cell using SKY130 130 nm technology.
 
-The gate produces a HIGH output when exactly one of its three inputs is HIGH. The circuit was implemented using 24 transistors and designed to satisfy the physical constraints of a 9-track standard-cell library.
+The One-Hot Gate produces a HIGH output when exactly one of its three inputs is HIGH. The circuit was implemented using 24 transistors and designed to meet the physical constraints of a SKY130 9-track standard-cell architecture.
 
-The project covers the complete custom-cell design workflow:
+The project covers the following stages:
 
-- CMOS schematic design and transistor sizing
-- Standard-cell-compatible physical layout
+- CMOS transistor-level schematic design and transistor sizing
+- Custom standard-cell layout implementation
 - Design Rule Checking (DRC) and Layout Versus Schematic (LVS)
 - Parasitic extraction using Cadence Quantus
-- Post-layout delay and power characterization using Spectre
-- Functional verification using an exhaustive Spectre vector-file testbench
-
-The One-Hot Gate was developed as part of a two-member academic VLSI project.
+- Post-layout propagation-delay characterization
+- Switching-power and static leakage-power measurements
+- Exhaustive functional verification using a Spectre vector-file testbench
 
 ---
 
@@ -28,7 +27,7 @@ The One-Hot Gate was developed as part of a two-member academic VLSI project.
 
 ### Logic Function
 
-The One-Hot Gate produces an output of 1 only when exactly one of its inputs is 1.
+The 3-input One-Hot Gate produces an output of 1 only when exactly one input is 1.
 
 **Boolean expression:**
 
@@ -53,39 +52,44 @@ Y = AB'C' + A'BC' + A'B'C
 
 | Parameter | Value |
 |---|---|
-| Technology | SKY130 |
+| Technology | SKY130 (130 nm CMOS) |
 | Logic Function | 3-input One-Hot |
 | Transistor Count | 24 (12 PMOS + 12 NMOS) |
 | Supply Voltage | 1.8 V |
-| Design Method | Complementary CMOS |
-| Cell Architecture | 9-track standard-cell-compatible layout |
+| Logic Implementation | Complementary CMOS |
+| Cell Architecture | SKY130 9-track standard-cell-compatible layout |
 | Layout Width | 8.74 µm |
 | Layout Height | 4.14 µm |
 | Cell Boundary Area | 36.1836 µm² |
 
-The circuit includes input inverters to generate complemented signals and an output inverter to produce the required logic output.
+The circuit uses complementary input signals and an output inverter to implement the required logic function.
 
 ### Transistor-Level Schematic
 
 ![One-Hot Gate Schematic](images/schematic.png)
 
-The schematic was implemented in Cadence Virtuoso using SKY130 NMOS and PMOS transistors.
+The transistor-level schematic was implemented using SKY130 NMOS and PMOS devices in Cadence Virtuoso.
+
+Transistor-sizing experiments were performed to investigate rising and falling propagation delays while maintaining compatibility with the physical layout constraints.
 
 ---
 
-## 2. Physical Layout Implementation
+## 2. Custom Standard-Cell Layout
 
-The transistor-level schematic was converted into a compact standard-cell layout using Cadence Virtuoso Layout Suite.
+The transistor-level circuit was implemented as a custom physical layout using Cadence Virtuoso.
 
-The layout was developed to satisfy the physical constraints of the SKY130 9-track standard-cell environment, including:
+The layout was designed to satisfy the physical requirements of the SKY130 9-track standard-cell architecture.
 
-- Fixed cell height of 4.14 µm
-- Standard-cell power and ground rails
-- Pin placement aligned to the required grid
-- Routing using permitted local interconnect and metal layers
-- Transistor placement and interconnect optimization
+### Layout Constraints
 
-### Completed Physical Layout
+- Fixed standard-cell height of 4.14 µm
+- Power and ground rail placement compatible with the standard-cell architecture
+- Pin positions aligned with the required placement grid
+- Routing using permitted poly, LI1, and Metal1 layers
+- Transistor placement and interconnections consistent with the schematic
+- Cell boundary and pin-access considerations for standard-cell integration
+
+### Completed Layout
 
 ![One-Hot Gate Layout](images/layout.png)
 
@@ -97,61 +101,75 @@ The layout was developed to satisfy the physical constraints of the SKY130 9-tra
 | Height | 4.14 µm |
 | Cell Boundary Area | 36.1836 µm² |
 
-The layout was designed to fit the specified standard-cell height while maintaining the required transistor connections and accessible input/output pins.
+The cell boundary area was calculated as:
+
+\[
+A = W \times H
+\]
+
+\[
+A = 8.74 \times 4.14 = 36.1836\ \mu m^2
+\]
 
 ### Abstract View
 
-![One-Hot Gate Abstract](images/abstract.png)
+![One-Hot Gate Abstract View](images/abstract.png)
 
-The abstract view represents the physical cell geometry and pin-access information for use in a standard-cell design environment.
+An abstract view was generated to represent the cell boundary and physical pin-access information for standard-cell integration.
 
 ---
 
-## 3. Physical Verification: DRC and LVS
+## 3. Physical Verification — DRC and LVS
 
-Physical verification was performed using Cadence Pegasus.
+Physical verification was performed using Cadence Pegasus to check the custom layout against the process design rules and the intended transistor-level schematic.
 
 ### Design Rule Check (DRC)
 
 The completed layout passed DRC with zero reported violations.
 
-![DRC Results](images/drc.png)
+![DRC Verification Results](images/drc.png)
 
 **Result: DRC Clean — 0 violations**
 
 ### Layout Versus Schematic (LVS)
 
-LVS was performed to verify connectivity consistency between the transistor-level schematic and extracted layout.
+LVS was performed to verify that the extracted layout connectivity matched the transistor-level schematic.
 
-![LVS Results](images/lvs.png)
+![LVS Verification Results](images/lvs.png)
 
 **Result: LVS Clean — Schematic and Layout Match**
+
+These checks were completed before post-layout characterization.
 
 ---
 
 ## 4. Parasitic Extraction
 
-After completing DRC and LVS verification, parasitic extraction was performed using Cadence Quantus.
+After physical verification, parasitic extraction was performed using Cadence Quantus.
 
-The extracted design includes layout-dependent parasitic effects for post-layout circuit simulation.
+The extracted circuit accounts for layout-dependent parasitic effects associated with the physical interconnections and device structures.
 
-### Extracted Layout View
+### Extracted View
 
-![Parasitic Extracted View](images/extracted_view.png)
+![Extracted Layout View](images/extracted_view.png)
 
-The extracted representation was used in Spectre to characterize the circuit's timing and power behavior after physical implementation.
+The extracted representation was used for post-layout Spectre simulations to evaluate circuit behavior including layout parasitics.
 
 ---
 
 ## 5. Post-Layout Timing Characterization
 
-Propagation delay was measured using Cadence Spectre and ADE Explorer.
+Propagation-delay characterization was performed using Cadence Spectre and ADE Explorer.
 
-A total of 18 input transitions were evaluated, covering the single-input transitions that change the One-Hot Gate's output.
+A total of **18 input-transition cases** were evaluated to characterize the One-Hot Gate's timing behavior.
 
-Delay was calculated using the 50% supply-voltage crossing points of the input and output waveforms.
+Propagation delay was measured using the 50% supply-voltage crossing points of the relevant input and output waveforms.
 
-For VDD = 1.8 V, the crossing threshold was 0.9 V.
+At a supply voltage of 1.8 V, the 50% threshold is:
+
+\[
+V_{50\%} = 0.9\text{ V}
+\]
 
 ### Propagation Delay Results
 
@@ -162,17 +180,23 @@ For VDD = 1.8 V, the crossing threshold was 0.9 V.
 
 **Worst-case measured propagation delay: 368.6 ps**
 
-The worst-case high-to-low delay occurred for the input transition `010 → 011`.
+The maximum high-to-low propagation delay was observed for:
+
+```text
+010 → 011
+```
+
+The timing results were obtained from the parasitic-extracted circuit and reflect the simulated post-layout behavior.
 
 ---
 
 ## 6. Post-Layout Power Characterization
 
-Power characterization was performed using Cadence Spectre by analyzing the supply-current waveform.
+Power characterization was performed using Cadence Spectre by measuring the supply current under different input-transition conditions.
 
-### Switching-Power Estimates
+### 6.1 Switching-Power Estimates
 
-Switching-power estimates were calculated for the same 18 input transitions used in timing characterization.
+Switching-power estimates were obtained for the 18 input-transition cases used in timing characterization.
 
 | Output Transition | Minimum | Maximum |
 |---|---:|---:|
@@ -181,52 +205,88 @@ Switching-power estimates were calculated for the same 18 input transitions used
 
 **Maximum switching-power estimate: 664.6 nW**
 
-This maximum occurred for the input transition `011 → 001`.
+The maximum was observed for:
 
-The values were estimated over defined switching windows and normalized to the 50 ns simulation period. They were not independently leakage-subtracted.
+```text
+011 → 001
+```
 
-### Delay and Switching-Power Results
+The estimates were obtained using defined switching measurement windows and normalized to a 50 ns period.
 
-![Delay and Power Characterization](images/delay_power_results.png)
+The measured values were not independently leakage-subtracted. Therefore, they are reported as switching-window average supply-power estimates rather than isolated dynamic-power measurements.
 
-### Static Power
+### Delay and Power Characterization Results
 
-Static power was measured by holding the three inputs constant and calculating the settled supply power.
+![Post-Layout Delay and Power Results](images/delay_power_results.png)
 
-All eight possible input combinations were tested.
+### 6.2 Static Power
+
+Static power was characterized by holding the circuit inputs at constant logic levels and measuring the settled supply current.
+
+All eight input combinations were evaluated.
+
+The static power was calculated using:
+
+\[
+P_{\text{static}} = V_{DD} \times I_{\text{leakage}}
+\]
+
+### Static Power Results
 
 | Metric | Value |
 |---|---:|
 | Minimum Static Power | 0.6396 nW |
 | Maximum Static Power | 2.393 nW |
 
-The maximum static power occurred for the input combination `ABC = 100`.
+The maximum static power occurred for:
 
-### Static-Power Results
+```text
+ABC = 100
+```
 
-![Static Power Characterization](images/static_power_results.png)
+### Static Power Characterization
+
+![Static Power Results](images/static_power_results.png)
 
 ---
 
 ## 7. Exhaustive Functional Verification
 
-A separate Spectre vector-file testbench was created to validate the One-Hot Gate's logic functionality.
+A separate Spectre vector-file testbench was created to verify the One-Hot Gate's functionality.
 
-The testbench applied all eight possible input combinations and compared the simulated output against the expected truth table.
+The testbench applies all eight possible input combinations and compares the simulated output against the expected One-Hot truth table.
 
-### Verification Summary
+### Vector Testbench Configuration
+
+The vector file includes:
+
+- Input and expected output vector definitions
+- Input rise and fall timing parameters
+- Logic HIGH and LOW voltage levels
+- Output voltage thresholds
+- Output comparison timing windows
+
+### Spectre Vector File
+
+The vector file used for exhaustive testing is available in this repository:
+
+**[View one_hot.vec](simulation/one_hot.vec)**
+
+The file defines the inputs `A`, `B`, `C`, the expected output `Y`, and all eight One-Hot truth-table combinations.
+
+### Functional Verification Results
 
 | Verification Metric | Result |
 |---|---|
 | Input Combinations | 8 |
-| Expected Output | One-Hot truth table |
+| Expected Function | One-Hot Truth Table |
 | Comparison Errors | 0 |
 | Spectre Simulation Errors | 0 |
 | Spectre Simulation Warnings | 0 |
 
 ### Exhaustive Test Results
 
-![Exhaustive Verification Log](images/exhaustive_test.png)
+![Spectre Exhaustive Functional Verification](images/exhaustive_test.png)
 
 **Result: All 8 input combinations verified with 0 comparison errors.**
 
@@ -235,19 +295,27 @@ The testbench applied all eight possible input combinations and compared the sim
 ## 8. Summary of Measured Results
 
 | Metric | Result |
-|---|---:|
-| Technology | SKY130 |
-| Transistors | 24 |
+|---|---|
+| Technology | SKY130 130 nm CMOS |
+| Supply Voltage | 1.8 V |
+| Logic Function | 3-input One-Hot |
+| Transistor Count | 24 |
+| Standard-Cell Height | 4.14 µm |
 | Cell Boundary Area | 36.1836 µm² |
+| Minimum Low-to-High Delay | 115.3 ps |
 | Maximum Low-to-High Delay | 292.6 ps |
+| Minimum High-to-Low Delay | 188.1 ps |
 | Maximum High-to-Low Delay | 368.6 ps |
 | Maximum Switching-Power Estimate | 664.6 nW |
+| Minimum Static Power | 0.6396 nW |
 | Maximum Static Power | 2.393 nW |
-| DRC | Clean |
-| LVS | Clean |
-| Functional Verification | 8/8 combinations passed |
+| DRC | Clean — 0 violations |
+| LVS | Clean — Schematic and Layout Match |
+| Parasitic Extraction | Completed using Cadence Quantus |
+| Exhaustive Functional Verification | 8/8 combinations passed |
+| Spectre Comparison Errors | 0 |
 
-All timing and power results are based on post-layout Spectre simulations under the tested conditions.
+The reported timing and power measurements correspond to the tested post-layout simulation conditions. These results should not be interpreted as full multi-process-corner characterization or full-chip physical-design signoff.
 
 ---
 
@@ -258,49 +326,68 @@ SKY130-One-Hot-Standard-Cell-Design/
 ├── README.md
 ├── docs/
 │   └── One_Hot_Gate_Project_Report.pdf
-└── images/
-    ├── schematic.png
-    ├── layout.png
-    ├── abstract.png
-    ├── drc.png
-    ├── lvs.png
-    ├── extracted_view.png
-    ├── delay_power_results.png
-    ├── static_power_results.png
-    └── exhaustive_test.png
+├── images/
+│   ├── schematic.png
+│   ├── layout.png
+│   ├── abstract.png
+│   ├── drc.png
+│   ├── lvs.png
+│   ├── extracted_view.png
+│   ├── delay_power_results.png
+│   ├── static_power_results.png
+│   └── exhaustive_test.png
+└── simulation/
+    └── one_hot.vec
 ```
 
 ---
 
-## 10. Project Report
+## 10. Project Documentation
 
-The complete academic project report includes the circuit design, physical layout, verification screenshots, parasitic extraction, and timing/power characterization.
+The detailed project report contains:
 
-**[View Full Project Report (PDF)](docs/One_Hot_Gate_Project_Report.pdf)**
+- CMOS schematic and testbench
+- Custom physical layout and cell dimensions
+- DRC and LVS verification
+- Abstract and parasitic-extracted views
+- Propagation-delay characterization
+- Switching and static-power measurements
+- Exhaustive functional testing and Spectre simulation logs
+- Extracted netlist documentation
 
-The full team report also includes the separate Majority Gate implementation.
+**[View Full One-Hot Gate Project Report (PDF)](docs/One_Hot_Gate_Project_Report.pdf)**
+
+This repository documents the completed design through its report, verification screenshots, simulation measurements, and Spectre vector testbench.
+
+Native Cadence schematic and layout database files are not included.
 
 ---
 
 ## 11. Tools and Technologies
 
-| Tool | Purpose |
+| Tool | Application |
 |---|---|
-| Cadence Virtuoso | Transistor-level schematic and custom layout |
-| Cadence Spectre | Circuit simulation and post-layout characterization |
-| Cadence ADE Explorer / Maestro | Simulation setup and measurement sweeps |
-| Cadence Pegasus | DRC and LVS physical verification |
+| Cadence Virtuoso | Transistor-level schematic design and custom standard-cell layout |
+| Cadence Spectre | Transient simulation, functional verification, timing and power characterization |
+| Cadence ADE Explorer / Maestro | Testbench configuration, simulation setup, and measurement analysis |
+| Cadence Pegasus | Design Rule Checking and Layout Versus Schematic |
 | Cadence Quantus | Parasitic extraction |
-| SKY130 PDK | CMOS process technology and design rules |
+| SKY130 PDK | CMOS devices, layout design rules, and process technology |
 
 ---
 
-## 12. Project Attribution
+## 12. Key Technical Outcomes
 
-This project was completed as part of VLSI Circuit Design Project 5 at Virginia Tech by Shiva Pandeti and Rohan Muthyala.
+This project demonstrates transistor-level physical implementation and verification of a custom CMOS standard cell.
 
-The academic project included two circuits: a One-Hot Gate and a Majority Gate.
+Key outcomes include:
 
-**My contribution:** One-Hot Gate transistor-level design, physical layout, DRC/LVS verification, parasitic extraction, post-layout delay/power characterization, and functional verification.
+- Designed and implemented a functional 24-transistor One-Hot CMOS gate.
+- Created a 36.1836 µm² custom layout compatible with SKY130 9-track standard-cell constraints.
+- Achieved DRC-clean and LVS-clean physical verification.
+- Performed parasitic extraction and post-layout circuit simulation.
+- Characterized rising and falling propagation delays across 18 input-transition cases.
+- Measured switching-power estimates and static leakage across input conditions.
+- Verified all eight logic combinations using a Spectre vector-based testbench with zero comparison errors.
 
-The accompanying team report includes results for both circuits.
+The completed design demonstrates a custom standard-cell implementation workflow, from CMOS schematic capture and physical layout through verification, parasitic extraction, and post-layout power, performance, and area characterization.
